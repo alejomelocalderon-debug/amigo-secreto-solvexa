@@ -1,6 +1,6 @@
-# Amigo Secreto Solvexa · Novena 2026
+# Santa Secreto Solvexa · Novena 2026
 
-Página para el Amigo Secreto de la novena de cierre de año de Solvexa.
+Página para el Santa Secreto de la novena de cierre de año de Solvexa.
 
 - Los colaboradores se inscriben con su correo y un PIN de 4 números.
 - Comunicaciones cierra inscripciones y hace el sorteo desde el *Panel de Comunicaciones* (enlace al pie de la página).
