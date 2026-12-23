@@ -169,7 +169,7 @@ th{font-size:14px;color:var(--mut)}
   <div id="paste" hidden style="margin-top:12px"><textarea id="ptxt" aria-label="Lista de nombres, uno por línea" placeholder="Un nombre por línea"></textarea><button class="b" id="bPasteOk" style="margin-top:8px">Usar esta lista</button></div>
   <div id="pmsg" role="status"></div>
   <div id="people" hidden><div class="row" style="margin-top:12px"><input type="search" id="q" placeholder="Buscar un nombre" aria-label="Buscar un nombre" style="flex:1"><b id="cnt"></b></div><div class="box" id="plbox"></div>
-  <div class="row" style="margin-top:10px"><input type="text" id="addN" placeholder="Agregar a alguien que falte" aria-label="Agregar a alguien que falte" style="flex:1"><button class="b2" id="bAdd">Agregar</button></div></div>
+  <div class="row" style="margin-top:10px"><input type="text" id="addN" placeholder="Agregar a alguien que falte" aria-label="Agregar a alguien que falte" style="flex:1"><select id="addA" aria-label="Ubicación" style="width:190px"></select><button class="b2" id="bAdd">Agregar</button></div></div>
   <h3>Premios</h3>
   <p>Corrija nombres o cantidades. En cada giro el premio sale al azar. Si quiere rifar uno en especial, tóquelo en la lista antes de girar.</p>
   <div id="prows"></div><button class="b2" id="bAddP">Agregar un premio</button>
@@ -204,10 +204,10 @@ const $=id=>document.getElementById(id), KEY='solvexa-ruleta-2026', TAU=Math.PI*
 document.querySelectorAll('[data-img]').forEach(e=>e.src=IMG[e.dataset.img]);
 document.querySelector('.pat').style.backgroundImage=`url("${IMG.l}")`;
 $('lights').innerHTML=Array.from({length:40},(_,i)=>{const a=i/40*TAU;return `<i style="transform:translate(${(Math.cos(a)*49.4/1.1*100).toFixed(1)}%,${(Math.sin(a)*49.4/1.1*100).toFixed(1)}%)"></i>`}).join('');
-const PRIZES=[['Cloro',2],['Limpiapisos',2],['Jabón',1],['Dosacrem',3],['Blancox',1],['Blancox Color',1],['Bolsa reutilizable',5],['Vaso',5],['Sombrilla',5],['Paquete de productos Refisal',1],['Bono Cafam Floresta de $100.000',3],['Bono Chevignon de $50.000',10],['Boleta de Cine Colombia',2],['Maleta',1],['Mercado completo Brinsa',1],['Medio día de descanso',2],['Día completo de descanso',1]];
+const PRIZES=[['Cloro',2],['Limpiapisos',2],['Jabón',1],['Lozacrem',3],['Blancox',1],['Blancox Color',1],['Bolsa reutilizable',5],['Vaso',5],['Sombrilla',5],['Paquete de productos Refisal',1],['Bono Cafam Floresta de $100.000',3],['Bono Chevignon de $50.000',10],['Boleta de Cine Colombia',2],['Maleta',1],['Mercado completo Brinsa',1],['Medio día de descanso',2],['Día completo de descanso',1]];
 const fresh=()=>({people:[],prizes:PRIZES.map(([n,q],i)=>({id:i+1,n,q})),wins:[],pending:null,pick:null,dur:8,snd:true,sample:false});
 let S; const load=()=>{try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=fresh()}
-  delete S.cur;for(const p of S.prizes)if(p.n==='Bono Cafam Floresta')p.n='Bono Cafam Floresta de $100.000'};
+  delete S.cur;for(const p of S.prizes)if(p.n==='Bono Cafam Floresta')p.n='Bono Cafam Floresta de $100.000';else if(/^[dl]o[sz]a ?cre[mn]$/i.test(p.n.trim()))p.n='Lozacrem'};
 let saveBad=false;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!saveBad){saveBad=true;alertMsg('Este navegador no permite guardar. Si se recarga la página se pierden los ganadores: ábrala en una ventana normal, no de incógnito.')}}};
 load();
@@ -246,12 +246,21 @@ function tone(f,t,d,v,type='triangle'){if(!S.snd||!AC)return;const o=AC.createOs
 let lastTick=0;const tick=now=>{if(now-lastTick<45)return;lastTick=now;tone(1500,0,.03,.12,'square')};
 const fanfare=()=>[[523,0],[659,.13],[784,.26],[1047,.39],[784,.6],[1047,.73],[1319,.86]].forEach(([f,t])=>{tone(f,t,.55,.16);tone(f*2,t,.4,.05,'sine')});
 /* ---------- giro ---------- */
+/* Los premios se reparten por grupos: Cajicá, Conductores y OPL (las demás sedes). Gira para el grupo que lleva
+   menos premios confirmados, sin repetir el último cuando van iguales; dentro del grupo, la persona sale al azar.
+   Si la lista no trae ubicaciones, todos quedan en un solo grupo. */
+const grupo=a=>{a=norm(a||'');return !a||a.startsWith('cajica')?'cajica':a.startsWith('conductor')?'conductores':'opl'};
+function sortear(){
+  const n={},ok=S.wins.filter(w=>w.ok);for(const p of W)n[grupo(p.a)]=0;for(const w of ok){const g=grupo(w.a);if(g in n)n[g]++}
+  const min=Math.min(...Object.values(n));let gs=Object.keys(n).filter(g=>n[g]===min);
+  const ult=ok.length?grupo(ok[ok.length-1].a):'';if(gs.length>1)gs=gs.filter(g=>g!==ult);
+  const g=gs[rnd(gs.length)],c=W.map((_,i)=>i).filter(i=>grupo(W[i].a)===g);return c[rnd(c.length)]}
 /* cada unidad que queda tiene la misma probabilidad; tocar un premio de la lista lo fija para el siguiente giro */
 const units=()=>S.prizes.flatMap(p=>Array(rem(p)).fill(p));
 function spin(again){
   if(busy||S.pending)return;const U=units();if(!U.length||!W.length)return;
   const fixed=[prize(again),prize(S.pick)].find(x=>x&&rem(x)),p=fixed||U[rnd(U.length)],kinds=[...new Set(U)];S.pick=null;
-  ac();busy=true;const i=rnd(W.length),who=W[i];
+  ac();busy=true;const i=sortear(),who=W[i];
   S.pending={n:who.n,a:who.a||'',p:p.id};save();
   show=fixed||kinds[0];render();document.body.classList.add('spinning');
   const st=TAU/W.length,jit=(rnd(1000)/1000-.5)*.7*st,from=ang%TAU,D=S.dur*1000;
@@ -303,13 +312,13 @@ $('bCsv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',r=[['
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+r.map(x=>x.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='ganadores-ruleta-novena.csv';a.click()};
 /* ---------- preparar ---------- */
 const msg=(t,er)=>$('pmsg').innerHTML=t?`<div class="msg${er?' er':''}">${esc(t)}</div>`:'';
-function people(){$('people').hidden=!S.people.length;$('cnt').textContent=S.people.length+' personas';const q=norm($('q').value);
+function people(){const U=[...new Set(['Cajicá','Conductores',...S.people.map(p=>p.a).filter(Boolean)])],v=$('addA').value;$('addA').innerHTML=U.map(u=>`<option${u===v?' selected':''}>${esc(u)}</option>`).join('');$('people').hidden=!S.people.length;$('cnt').textContent=S.people.length+' personas';const q=norm($('q').value);
   $('plbox').innerHTML=S.people.map((p,i)=>norm(p.n).includes(q)?`<div><span>${esc(p.n)} <small>${esc(p.a||'')}</small></span><button class="mini" data-r="${i}" aria-label="Quitar a ${esc(p.n)}">Quitar</button></div>`:'').join('')||'<div><span>Nadie con ese nombre.</span></div>'}
 function prows(){$('prows').innerHTML=S.prizes.map(p=>`<div class="pr"><input type="text" value="${esc(p.n)}" data-n="${p.id}" aria-label="Nombre del premio"><input type="number" min="0" max="99" value="${p.q}" data-q="${p.id}" aria-label="Cantidad de ${esc(p.n)}"></div>`).join('')}
 function openPrep(){msg('');people();prows();$('dur').value=S.dur;$('dPrep').showModal()}
 $('bPrep').onclick=()=>tab==='rob'?openRob():openPrep();$('q').oninput=people;
 $('plbox').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const[p]=S.people.splice(+b.dataset.r,1);save();msg(p.n+' ya no participa.');people();draw();render()};
-$('bAdd').onclick=()=>{const n=title($('addN').value);if(n.length<3)return;if(S.people.some(p=>norm(p.n)===norm(n)))return msg(n+' ya está en la lista.',1);S.people.push({n,a:''});$('addN').value='';save();msg(n+' ya participa.');people();draw();render()};
+$('bAdd').onclick=()=>{const n=title($('addN').value);if(n.length<3)return;if(S.people.some(p=>norm(p.n)===norm(n)))return msg(n+' ya está en la lista.',1);S.people.push({n,a:$('addA').value});$('addN').value='';save();msg(n+' ya participa.');people();draw();render()};
 $('addN').onkeydown=e=>{if(e.key==='Enter')$('bAdd').click()};
 $('prows').onchange=e=>{const d=e.target.dataset;if(d.n){const v=e.target.value.trim();if(v)prize(+d.n).n=v;else e.target.value=prize(+d.n).n}if(d.q){const v=Math.max(0,Math.min(99,Math.floor(+e.target.value)||0));prize(+d.q).q=v;e.target.value=v}save();render()};
 $('bAddP').onclick=()=>{S.prizes.push({id:Math.max(0,...S.prizes.map(p=>p.id))+1,n:'Premio nuevo',q:1});save();prows();render();const l=$('prows').lastElementChild.firstElementChild;l.focus();l.select()};
