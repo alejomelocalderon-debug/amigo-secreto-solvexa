@@ -102,40 +102,25 @@ th{font-size:14px;color:var(--mut)}
 .tabs button:hover{background:rgba(255,255,255,.12)}
 .tabs [aria-selected=true]{color:var(--nv);background:var(--yl)}
 .tabs button:disabled{opacity:.5;cursor:default}
-/* Santa Robado: la mesa de regalos a la izquierda, quién juega a la derecha */
-#robado{align-items:stretch;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:36px;padding:22px 32px 26px}
-.mesa{display:grid;gap:14px;grid-template-columns:repeat(var(--c,4),minmax(0,1fr));grid-auto-rows:minmax(128px,1fr);height:calc(100dvh - 124px);overflow:auto;padding:4px}
-.gf{position:relative;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%;height:100%;padding:10px 12px;container-type:size}
-.gf.w{background:var(--g1);color:var(--nv);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 8px 18px rgba(12,5,34,.35)}
-.gf.w:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:13%;margin-left:-6.5%;background:var(--g2)}
-.gf.w:after{content:"";position:absolute;left:0;right:0;top:50%;height:16%;margin-top:-4%;background:var(--g2)}
-.gf.w b{position:relative;z-index:1;width:min(62cqh,52cqw);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:min(36cqh,30cqw);font-weight:800;box-shadow:0 3px 10px rgba(12,5,34,.35)}
-button.gf.w:not(:disabled):hover{transform:translateY(-3px) rotate(-1deg)}
-.gf.o{background:#fff;color:var(--nv);gap:5px;box-shadow:0 8px 18px rgba(12,5,34,.35)}
-.gf.o b{font-size:clamp(16px,min(19cqh,13cqw),36px);line-height:1.1;font-weight:800;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.gf.o span{font-size:clamp(14px,min(14cqh,10cqw),25px);line-height:1.15;color:var(--mo);font-weight:600}
-.gf.o small{font-size:14px;color:var(--mut);font-weight:500}
-.gf.lock{box-shadow:inset 0 0 0 5px var(--yl),0 8px 18px rgba(12,5,34,.35)}
-.gf:disabled{cursor:default}
-.gf.no{opacity:.62}
-button.gf.o:not(:disabled):hover{background:#f3effb}
-.reglas{align-self:center;max-width:800px}
-.reglas h2,#dRul h2{margin:0 0 18px;font-size:clamp(30px,3.4vw,52px);line-height:1.05;font-weight:800;color:var(--yl)}
-.reglas ol{margin:0;padding-left:1.4em;font-size:clamp(17px,1.5vw,24px);line-height:1.35;display:grid;gap:.6em}
-.reglas li::marker{color:var(--yl);font-weight:800}
-.turno{display:flex;flex-direction:column;height:calc(100dvh - 124px);min-height:0}
-.turno p{margin:0;font-size:18px;color:#e6dcff;font-weight:500}
-.turno h2{margin:4px 0 8px;font-size:clamp(30px,3.3vw,54px);line-height:1.04;font-weight:800;color:var(--yl);text-wrap:balance}
-.turno .act{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
-.turno .go{font-size:21px;padding:12px 28px}
-.orden{list-style:none;margin:4px 0 0;padding:0;overflow:auto;flex:1;min-height:80px;font-size:16px}
-.orden li{display:flex;gap:10px;padding:4px 10px;border-radius:8px}
-.orden li i{font-style:normal;width:1.6em;text-align:right;font-variant-numeric:tabular-nums;color:#b7a6e6}
-.orden li.ya{color:#b7a6e6}.orden li.va{background:var(--nv);box-shadow:inset 0 0 0 1.5px var(--yl);font-weight:700}
-#rob{position:fixed;inset:0;z-index:20;background:radial-gradient(80% 90% at 50% 45%,#6A4CC9 0%,var(--mo) 40%,var(--nv) 100%);display:grid;place-items:center;text-align:center;padding:4vh 5vw}
-#rob h2{margin:0;font-size:clamp(56px,11vw,170px);line-height:1;font-weight:800;color:var(--yl)}
-#rob p{margin:2vh 0 3vh;font-size:clamp(22px,2.8vw,44px);line-height:1.25;font-weight:600;text-wrap:balance}
-@media(max-width:860px){.tabs{flex-basis:100%;order:3}.tabs button{flex:1;font-size:17px;padding:8px}#robado{grid-template-columns:1fr;justify-items:stretch;padding:16px;gap:20px}.mesa,.turno{height:auto}.mesa{--c:2!important;grid-auto-rows:150px}.turno{order:-1}.orden{max-height:180px}}
+/* Santa Robado: una pauta a la vez, legible desde el fondo del salón; abajo, los regalos se mueven como lo pide la pauta */
+#robado{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 0 26px;gap:0;overflow:hidden}
+#robado .dice{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 5vw;max-width:1500px}
+#robado .n{margin:0 0 1vh;font-size:clamp(18px,1.7vw,28px);font-weight:600;color:#e6dcff}
+#robado h2{margin:0;font-size:clamp(40px,min(8.2vw,13.5vh),150px);line-height:1;font-weight:800;color:var(--yl);text-wrap:balance}
+#robado.mix h2{opacity:.55}
+#robado .q{margin:2.4vh 0 0;font-size:clamp(20px,min(2.7vw,5vh),46px);line-height:1.25;font-weight:600;text-wrap:balance;max-width:26em}
+#robado.ini h2{font-size:clamp(40px,5.6vw,100px)}
+.fila{position:relative;width:100%;height:clamp(110px,21vh,210px);--s:clamp(84px,15vh,150px);flex:none}
+.fila i{position:absolute;top:50%;left:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2);border-radius:12px;background:linear-gradient(var(--g2),var(--g2)) 50% 0/14% 100% no-repeat,linear-gradient(var(--g2),var(--g2)) 0 56%/100% 14% no-repeat,var(--g1);box-shadow:0 10px 22px rgba(12,5,34,.4)}
+.fila i:before,.fila i:after{content:"";position:absolute;bottom:calc(100% - 3px);width:28%;height:17%;border:calc(var(--s)*.055) solid var(--g2)}
+.fila i:before{right:50%;border-radius:80% 30% 10% 80%}.fila i:after{left:50%;border-radius:30% 80% 80% 10%}
+.pasos{display:flex;gap:8px;margin:14px 0 16px;flex-wrap:wrap;justify-content:center;padding:0 16px}
+.pasos span{width:14px;height:14px;border-radius:50%;border:2px solid var(--lv)}
+.pasos .ya{background:var(--lv)}.pasos .va{background:var(--yl);border-color:var(--yl);transform:scale(1.35)}
+#robado .act{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}
+.pt{border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;display:grid;grid-template-columns:28px 1fr 190px auto;gap:8px;align-items:center}
+.pt b{text-align:center}.pt textarea{grid-column:2/-1;min-height:62px!important}
+@media(max-width:860px){.tabs{flex-basis:100%;order:3}.tabs button{flex:1;font-size:17px;padding:8px}.pt{grid-template-columns:24px 1fr auto}.pt select{grid-column:2/-1}}
 </style>
 </head>
 <body>
@@ -163,7 +148,12 @@ button.gf.o:not(:disabled):hover{background:#f3effb}
     <section class="list" aria-label="Premios"><ul id="plist"></ul></section>
   </div>
 </main>
-<main id="robado" hidden><div id="mesa"></div><section class="turno" id="turno" aria-live="polite"></section></main>
+<main id="robado" hidden>
+  <div class="dice" aria-live="polite"><p class="n" id="rN"></p><h2 id="rT"></h2><p class="q" id="rQ"></p></div>
+  <div class="fila" id="fila" aria-hidden="true"></div>
+  <div class="pasos" id="pasos" aria-hidden="true"></div>
+  <div class="act"><button class="sec" id="rBack">Anterior</button><button class="go" id="rNext"></button></div>
+</main>
 <div class="candy"></div>
 
 <div id="win" role="dialog" aria-modal="true" aria-labelledby="wN" hidden><canvas id="conf"></canvas><div class="in">
@@ -195,28 +185,15 @@ button.gf.o:not(:disabled):hover{background:#f3effb}
   <div id="wbox"></div>
 </div></dialog>
 
-<div id="rob" role="dialog" aria-modal="true" aria-labelledby="robT" hidden><div><h2 id="robT">¡Robado!</h2><p id="robP"></p><button class="go" id="robOk">Seguir</button></div></div>
-
 <dialog id="dRob"><div class="dlg">
   <div class="dh"><h2>Preparar Santa Robado</h2><button class="b2" data-close>Cerrar</button></div>
-  <h3>Quiénes juegan</h3>
-  <p>Juega solo quien trajo su regalo. Hay un regalo por persona, así que retire a quien no llegó y agregue a quien se sumó.</p>
-  <div class="row"><label class="b">Elegir el Excel<input type="file" id="rFile" accept=".xlsx" style="position:absolute;opacity:0;width:1px;height:1px"></label><button class="b2" id="rPaste">Pegar una lista</button></div>
-  <div id="rPbox" hidden style="margin-top:12px"><textarea id="rTxt" aria-label="Lista de nombres, uno por línea" placeholder="Un nombre por línea"></textarea><button class="b" id="rPok" style="margin-top:8px">Usar esta lista</button></div>
+  <h3>Pautas</h3>
+  <p>Salen en este orden, una por una. Cambie las que quiera: el movimiento es la animación de los regalos en pantalla.</p>
+  <div class="row" style="margin-bottom:12px"><button class="b2" id="rMix">Mezclar el orden</button><button class="b2" id="rOrig">Volver a las 13 originales</button></div>
   <div id="rMsg" role="status"></div>
-  <div class="box" id="rBox"></div>
-  <div class="row" style="margin-top:10px"><input type="text" id="rAdd" list="rDl" placeholder="Agregar a alguien" aria-label="Agregar a alguien" style="flex:1"><datalist id="rDl"></datalist><button class="b2" id="rAddB">Agregar</button></div>
-  <h3>Reglas</h3>
-  <div class="row"><label for="rMax" style="flex:1">Robos que aguanta un regalo antes de quedar asegurado</label><select id="rMax" style="width:90px"><option>1</option><option>2</option><option>3</option></select></div>
-  <label class="row" style="margin-top:12px;flex-wrap:nowrap"><input type="checkbox" id="rFin" style="width:20px;height:20px;accent-color:#4B3399"> Al final, quien jugó primero puede cambiar su regalo</label>
-  <h3>Empezar de cero</h3>
-  <p>Borra la partida y conserva la lista de personas.</p>
-  <button class="b2" id="rReset">Borrar la partida</button>
+  <div id="rRows"></div>
+  <button class="b2" id="rAddP">Agregar una pauta</button>
 </div></dialog>
-
-<dialog id="dRul"><div class="dlg"><div class="dh"><h2 style="color:var(--nv);margin:0;font-size:28px">Reglas de Santa Robado</h2><button class="b2" data-close>Cerrar</button></div><ol id="rulL" style="font-size:19px;line-height:1.4;display:grid;gap:.5em;padding-left:1.4em"></ol></div></dialog>
-
-<dialog id="dGift" style="width:min(520px,94vw)"><form class="dlg" method="dialog"><h2 id="gT" style="font-size:26px"></h2><p>Escriba qué salió para que todos lo vean en la mesa.</p><input type="text" id="gI" maxlength="50" aria-label="Qué regalo salió" placeholder="Por ejemplo: termo"><div class="row" style="margin-top:14px"><button class="b">Guardar</button><button class="b2" type="button" id="gNo">Dejarlo sin nombre</button></div></form></dialog>
 
 <dialog id="dAsk" style="width:min(480px,94vw)"><div class="dlg"><h2 id="askT" style="font-size:24px"></h2><p id="askP"></p><div class="row"><button class="b" id="askY"></button><button class="b2" id="askN">Cancelar</button></div></div></dialog>
 
@@ -354,99 +331,90 @@ function fromRows(rows){rows=rows.filter(r=>r.some(c=>String(c||'').trim()));
   else{const n=Math.max(0,...rows.map(r=>r.length));let best=0;for(let c=0;c<n;c++){const s=new Set(rows.map(r=>String(r[c]||'').trim()).filter(v=>/^[^\d]*\p{L}+\s+\p{L}+[^\d]*$/u.test(v))).size;if(s>best){best=s;ci=c}}if(ci<0)ci=0}
   return rows.map(r=>({n:String(r[ci]||''),a:ai>=0?String(r[ai]||''):''})).filter(p=>/\p{L}/u.test(p.n)&&!/\d{5}/.test(p.n))}
 /* lector mínimo de .xlsx: corre en el navegador, el archivo no se envía a ningún lado */
-async function xlsx(buf,raw){const v=new DataView(buf),u=new Uint8Array(buf),td=new TextDecoder(),F={};let e=buf.byteLength-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw 0;
+async function xlsx(buf){const v=new DataView(buf),u=new Uint8Array(buf),td=new TextDecoder(),F={};let e=buf.byteLength-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw 0;
   let o=v.getUint32(e+16,true);for(let i=v.getUint16(e+10,true);i--;){const m=v.getUint16(o+10,true),cs=v.getUint32(o+20,true),nl=v.getUint16(o+28,true),x=v.getUint16(o+30,true),c=v.getUint16(o+32,true),lo=v.getUint32(o+42,true);F[td.decode(u.subarray(o+46,o+46+nl))]={m,cs,lo};o+=46+nl+x+c}
   const get=async n=>{const f=F[n];if(!f)return null;const s=f.lo+30+v.getUint16(f.lo+26,true)+v.getUint16(f.lo+28,true),d=u.subarray(s,s+f.cs);const t=f.m?await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():td.decode(d);return new DOMParser().parseFromString(t,'text/xml')};
   const T=el=>[...el.getElementsByTagNameNS('*','t')].filter(t=>t.parentNode.localName!=='rPh').map(t=>t.textContent).join('');
   const ss=await get('xl/sharedStrings.xml'),SS=ss?[...ss.getElementsByTagNameNS('*','si')].map(T):[];
-  let best=[];const all=[];for(const n of Object.keys(F).filter(n=>/^xl\/worksheets\/[^/]+\.xml$/.test(n))){const d=await get(n);
+  let best=[];for(const n of Object.keys(F).filter(n=>/^xl\/worksheets\/[^/]+\.xml$/.test(n))){const d=await get(n);
     const rows=[...d.getElementsByTagNameNS('*','row')].map(r=>{const a=[];[...r.getElementsByTagNameNS('*','c')].forEach((c,j)=>{const ref=(c.getAttribute('r')||'').replace(/\d/g,'');const k=ref?[...ref].reduce((s,x)=>s*26+x.charCodeAt(0)-64,0)-1:j;const t=c.getAttribute('t'),val=c.getElementsByTagNameNS('*','v')[0];a[k]=t==='inlineStr'?T(c):t==='s'?SS[+(val||{}).textContent]:val?val.textContent:''});return Array.from(a,x=>x||'')});
-    all.push(rows);const p=fromRows(rows);if(p.length>best.length)best=p}
-  return raw?all:best}
+    const p=fromRows(rows);if(p.length>best.length)best=p}
+  return best}
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{await setPeople(await xlsx(await f.arrayBuffer()))}catch(x){msg('No pudimos leer ese archivo. Guárdelo como .xlsx, o copie la columna de nombres y use «Pegar una lista».',1)}};
 
-addEventListener('storage',e=>{if(e.key===RK){loadR();mesa()}if(e.key===KEY&&!busy){load();$('win').hidden=!S.pending;draw();render();if(S.pending)showWin()}});
+addEventListener('storage',e=>{if(e.key===KEY&&!busy){load();$('win').hidden=!S.pending;draw();render();if(S.pending)showWin()}});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!busy&&tab==='rul')draw()},200)});
 /* ================= Santa Robado =================
-   Guarda aparte de la ruleta: ninguna acción de aquí toca los premios ni los ganadores. */
-const RK='solvexa-robado-2026',WRAP=[['#AE92FF','#FFD71D'],['#FFD71D','#4B3399'],['#E9E1FF','#B3121F'],['#7A5BE0','#FFFFFF']];
-const freshR=()=>({players:[],max:3,fin:true,phase:'prep',order:[],turn:0,cur:null,used:[],gifts:[],hist:[]});
+   La pantalla dicta las pautas; los regalos se mueven de mano en mano. Guarda aparte de la ruleta. */
+const RK='solvexa-robado-pautas-2026';localStorage.removeItem('solvexa-robado-2026');
+const PAUTAS=[
+ ['der',1,'¡Todos a la derecha!','Pase su regalo a la persona de su derecha.'],
+ ['izq',2,'Dos a la izquierda','Pase el regalo dos puestos hacia la izquierda.'],
+ ['robo',0,'¡A robar, enero a junio!','Quienes cumplen años entre enero y junio le roban el regalo a quien quieran.'],
+ ['cambio',0,'Cambio de frente','Cambie su regalo con la persona que tiene al frente.'],
+ ['der',3,'Tres a la derecha','Pase el regalo tres puestos hacia la derecha. ¡Rápido!'],
+ ['robo',0,'¡Roban los de rojo!','Quienes lleven algo rojo puesto le roban el regalo a quien quieran.'],
+ ['canto',0,'¡Tutaina!','Canten el coro pasando los regalos a la izquierda. Al terminar, quédese con el que tenga.'],
+ ['robo',0,'¡Roba el más nuevo!','La persona que lleva menos tiempo en Solvexa le roba el regalo a quien quiera.'],
+ ['cambio',0,'El grande por el pequeño','Quien tenga el regalo más grande lo cambia con quien tenga el más pequeño.'],
+ ['izq',1,'¡Todos a la izquierda!','Pase su regalo a la persona de su izquierda.'],
+ ['robo',0,'¡A robar, julio a diciembre!','Quienes cumplen años entre julio y diciembre le roban el regalo a quien quieran.'],
+ ['cambio',0,'Cambio de área','Cambie su regalo con alguien de otra área. Si queda sin pareja, conserve el suyo.'],
+ ['robo',0,'¡El último robo!','Quien dirige el juego escoge a tres personas. Cada una le roba el regalo a quien quiera.']];
+const freshR=()=>({ps:PAUTAS.map(([m,k,t,q])=>({m,k,t,q})),i:0}); // i: 0 inicio, 1..n pautas, n+1 final
 let R,mix=false;const loadR=()=>{try{R=Object.assign(freshR(),JSON.parse(localStorage.getItem(RK)||'{}'))}catch(e){R=freshR()}};loadR();
 const saveR=()=>{try{localStorage.setItem(RK,JSON.stringify(R))}catch(e){}};
-const snap=()=>{const{hist,...x}=R;R.hist.push(JSON.stringify(x));if(R.hist.length>40)R.hist.shift()};
-const giftName=i=>R.gifts[i].t||'Regalo '+(i+1), ownerOf=n=>R.gifts.findIndex(g=>g.o===n);
-const rules=()=>['Cada persona pone en la mesa un regalo envuelto. Nadie abre el que trajo.','El orden de los turnos se sortea.','En su turno, cada persona elige: abre un regalo de la mesa o le roba a alguien uno ya abierto.','A quien le roban juega de inmediato: abre otro regalo o roba uno distinto. Un mismo regalo no se roba dos veces en el mismo turno.',R.max>1?`Un regalo robado ${R.max} veces queda asegurado: ya nadie lo puede quitar.`:'Un regalo robado una vez queda asegurado: ya nadie lo puede quitar.'].concat(R.fin?['Al final, quien jugó primero puede cambiar su regalo por otro que no esté asegurado.']:[]);
-const liRules=()=>rules().map(x=>`<li>${x}</li>`).join('');
-const can=i=>{const g=R.gifts[i];if(mix)return false;if(R.phase==='play')return !g.o||(g.o!==R.cur&&g.k<R.max&&!R.used.includes(i));if(R.phase==='final')return !!g.o&&g.o!==R.cur&&g.k<R.max;return R.phase==='end'&&!!g.o};
-function mesa(){
-  const m=$('mesa'),t=$('turno'),n=R.players.length;
-  if(R.phase==='prep'){m.className='reglas';m.innerHTML=`<h2>Así se juega Santa Robado</h2><ol>${liRules()}</ol>`;
-    t.innerHTML=`<div style="margin:auto 0"><p>${n<3?(n?'Se necesitan al menos 3 personas':'Todavía no hay personas en el juego'):'Regalos en la mesa, uno por persona'}</p><h2>${n?n+(n===1?' persona juega':' personas juegan'):'¿Quiénes juegan?'}</h2><div class="act">${n>2?'<button class="go" data-r="start">Sortear turnos y empezar</button>':''}<button class="${n>2?'sec':'go'}" data-r="prep">Elegir quiénes juegan</button></div></div>`;return}
-  m.className='mesa';m.style.setProperty('--c',Math.max(3,Math.ceil(Math.sqrt(R.gifts.length*1.15))));
-  m.innerHTML=R.gifts.map((g,i)=>{const c=can(i),d=c?'':'disabled';
-    if(!g.o)return `<button class="gf w" data-g="${i}" ${d} style="--g1:${WRAP[i%4][0]};--g2:${WRAP[i%4][1]}" aria-label="Regalo ${i+1}, envuelto"><b>${i+1}</b></button>`;
-    const lock=g.k>=R.max,just=R.phase==='play'&&R.used.includes(i);
-    return `<button class="gf o${lock?' lock':''}${!c&&!lock?' no':''}" data-g="${i}" ${d}><b>${esc(giftName(i))}</b><span>${esc(g.o)}</span><small>${lock?'Asegurado':just?'Ya se robó en este turno':g.k?`Robado ${g.k} de ${R.max}`:g.t?'Regalo '+(i+1):'Sin robos'}</small></button>`}).join('');
-  const played=R.turn,robbed=R.phase==='play'&&R.cur!==R.order[R.turn],steal=R.gifts.some((g,i)=>g.o&&can(i));
-  const head=mix?['Sorteando los turnos','']:R.phase==='end'?['Cada quien se lleva el suyo','Terminó Santa Robado']:R.phase==='final'?['Último turno: '+(R.gifts[ownerOf(R.cur)]?'tiene «'+esc(giftName(ownerOf(R.cur)))+'»':''),esc(R.cur)]:[robbed?'Le robaron, juega ya':`Turno ${R.turn+1} de ${R.order.length}`,esc(R.cur)];
-  const tip=mix||R.phase==='end'?(mix?'':'Toque un regalo si quiere corregirle el nombre.'):R.phase==='final'?'Toque el regalo por el que quiere cambiar el suyo, o quédese con el que tiene.':steal?'Toque un regalo envuelto para abrirlo, o uno abierto para robarlo.':'Toque un regalo envuelto para abrirlo.';
-  t.innerHTML=`<p>${head[0]}</p><h2 id="who">${head[1]}</h2><p>${tip}</p><div class="act">${R.phase==='final'?'<button class="go" data-r="keep">Quedarse con el suyo</button>':''}${R.phase==='end'?'<button class="go" data-r="csv">Descargar para Excel</button>':''}${R.phase==='play'&&!robbed&&!mix&&R.turn<R.order.length-1?'<button class="tool" data-r="later">Dejar para el final</button>':''}<button class="tool" data-r="undo" ${R.hist.length&&!mix?'':'disabled style="opacity:.5"'}>Deshacer</button><button class="tool" data-r="rules">Reglas</button></div>
-  <ol class="orden" aria-label="Orden de los turnos">${mix?'':R.order.map((p,i)=>`<li class="${p===R.cur&&R.phase!=='end'?'va':i<played||R.phase!=='play'?'ya':''}"><i>${i+1}</i><span>${esc(p)}</span></li>`).join('')}</ol>`;
-  const va=t.querySelector('.va');if(va){const o=va.parentNode;o.scrollTop=Math.max(0,va.offsetTop-o.offsetTop-o.clientHeight/2)}
+const G2=[['#AE92FF','#FFD71D'],['#FFD71D','#B3121F'],['#FFFFFF','#AE92FF'],['#7A5BE0','#FFFFFF']],NG=31,MID=15;
+$('fila').innerHTML=Array.from({length:NG},(_,i)=>`<i style="--g1:${G2[i%4][0]};--g2:${G2[i%4][1]};transform:translateX(calc((${i-MID})*var(--s)*1.32))"></i>`).join('');
+const quiet=matchMedia('(prefers-reduced-motion:reduce)');
+function mover(p){
+  const g=[...$('fila').children],st=g[0].offsetWidth*1.32,x=i=>(i-MID)*st;g.forEach(e=>e.getAnimations().forEach(a=>a.cancel()));if(!p||quiet.matches)return;
+  const T=(a,y=0,z=1)=>({transform:`translate(${a}px,${y}px) scale(${z})`}),run=(e,f,o)=>e.animate(f,Object.assign({duration:900,delay:250,easing:'cubic-bezier(.5,0,.2,1)',fill:'both'},o));
+  const lado=(d,k,ms)=>g.forEach((e,i)=>{const f=[T(x(i))];for(let j=1;j<=k;j++){f.push(T(x(i)+d*st*(j-.5),-st*.12),T(x(i)+d*st*j))}run(e,f,{duration:ms*k,easing:'linear'})});
+  const salto=(a,b,h,o)=>{g[a].style.zIndex=2;run(g[a],[T(x(a)),T((x(a)+x(b))/2,-h,1.12),T(x(b))],o);run(g[b],[T(x(b)),T((x(a)+x(b))/2,h*.35,.9),T(x(a))],o)};
+  g.forEach(e=>e.style.zIndex='');
+  if(p.m==='der'||p.m==='izq')lado(p.m==='der'?1:-1,Math.max(1,Math.min(5,p.k||1)),750);
+  else if(p.m==='canto')lado(-1,8,420);
+  else if(p.m==='cambio')for(let i=1;i<NG-1;i+=2)salto(i,i+1,st*.22,{duration:1100});
+  else if(p.m==='robo')salto(MID-2,MID+1,st*.42,{duration:1200});
 }
-function endTurn(){R.used=[];R.turn++;if(R.turn<R.order.length){R.cur=R.order[R.turn];return}
-  R.cur=R.order[0];const mine=R.gifts[ownerOf(R.cur)];
-  if(R.fin&&mine&&mine.k<R.max&&R.gifts.some(g=>g.o&&g.o!==R.cur&&g.k<R.max))R.phase='final';else finish()}
-function finish(){R.phase='end';fanfare()}
-function nameGift(i){$('gT').textContent=`Regalo ${i+1}, para ${R.gifts[i].o}`;$('gI').value=R.gifts[i].t;const d=$('dGift');d.returnValue='';d.showModal();$('gI').focus();
-  $('gNo').onclick=()=>d.close();d.querySelector('form').onsubmit=()=>{R.gifts[i].t=$('gI').value.trim();saveR();mesa()}}
-function robo(a,b,g){$('robT').textContent=R.phase==='end'?'¡Cambio!':'¡Robado!';$('robP').textContent=R.phase==='end'?`${a} cambió su regalo con ${b} y se lleva «${g}»`:`${a} le quitó «${g}» a ${b}`;$('rob').hidden=false;$('robOk').focus()}
-$('robOk').onclick=()=>{$('rob').hidden=true};
-$('mesa').onclick=e=>{const b=e.target.closest('[data-g]');if(!b||b.disabled)return;ac();const i=+b.dataset.g,g=R.gifts[i],me=R.cur;
-  if(R.phase==='end')return nameGift(i);
-  if(!can(i))return;snap();
-  if(!g.o){g.o=me;tone(660,0,.2,.14);tone(990,.1,.35,.14);endTurn();saveR();mesa();nameGift(i);return}
-  const vict=g.o;
-  if(R.phase==='final'){R.gifts[ownerOf(me)].o=vict;g.o=me;g.k++;finish()}
-  else{g.o=me;g.k++;R.used.push(i);R.cur=vict;tone(392,0,.25,.16);tone(311,.16,.25,.16);tone(233,.32,.5,.16)}
-  saveR();mesa();robo(me,vict,giftName(i))};
-$('turno').onclick=e=>{const b=e.target.closest('[data-r]');if(!b||b.disabled)return;const a=b.dataset.r;ac();
-  if(a==='prep')openRob();else if(a==='rules'){$('rulL').innerHTML=liRules();$('dRul').showModal()}
-  else if(a==='start')start();
-  else if(a==='keep'){snap();finish();saveR();mesa()}
-  else if(a==='later'){snap();R.order.push(R.order.splice(R.turn,1)[0]);R.cur=R.order[R.turn];saveR();mesa()}
-  else if(a==='undo'){const h=R.hist,x=h.pop();if(x){R=Object.assign(freshR(),JSON.parse(x),{hist:h});saveR();mesa()}}
-  else if(a==='csv'){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['\ufeff'+[['Persona','Regalo','Veces robado']].concat(R.gifts.map((g,i)=>[g.o||'Sin abrir',giftName(i),g.k])).map(x=>x.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));l.download='santa-robado-resultado.csv';l.click()}};
-function start(){const o=R.players.map(p=>p.n);for(let i=o.length-1;i>0;i--){const j=rnd(i+1);[o[i],o[j]]=[o[j],o[i]]}
-  R.order=o;R.turn=0;R.cur=o[0];R.used=[];R.hist=[];R.gifts=o.map(()=>({t:'',o:null,k:0}));R.phase='play';saveR();
-  mix=true;mesa();$('tRul').disabled=$('bPrep').disabled=true;let k=0;const iv=setInterval(()=>{const w=$('who');if(w)w.textContent=o[(k*5+1)%o.length];tone(1500,0,.03,.1,'square');if(++k>20){clearInterval(iv);mix=false;$('tRul').disabled=$('bPrep').disabled=false;tone(880,0,.25,.14);tone(1175,.1,.35,.14);mesa()}},85)}
+function pinta(anim){
+  const n=R.ps.length;R.i=Math.max(0,Math.min(n+1,R.i));const i=R.i,p=R.ps[i-1];
+  $('robado').className=i===0?'ini':'';
+  $('rN').textContent=i===0?'Santa Robado':i>n?'Se acabaron las pautas':`Pauta ${i} de ${n}`;
+  $('rT').textContent=i===0?'Un regalo envuelto en la mano y todos en círculo':i>n?'¡Ese es su regalo!':p.t;
+  $('rQ').textContent=i===0?'Siga lo que diga la pantalla. Robar es cambiar: se lleva el regalo de otra persona y le deja el suyo.':i>n?'Cada quien se queda con el que tiene en la mano. Ahora sí, ábranlo.':p.q;
+  $('pasos').innerHTML=R.ps.map((_,j)=>`<span class="${j+1<i?'ya':j+1===i?'va':''}"></span>`).join('');
+  $('rNext').textContent=i===0?'Empezar':i>n?'Jugar otra vez':i===n?'Terminar':'Siguiente pauta';$('rBack').hidden=i===0;
+  mover(anim&&p)}
+function paso(d){
+  if(mix)return;ac();const n=R.ps.length;if(!n)return openRob();
+  if(d>0&&R.i>n){R.i=0;saveR();return pinta()}
+  if(d<0){if(R.i>0){R.i--;saveR();pinta(true)}return}
+  R.i++;saveR();if(R.i>n){pinta();fanfare();return}
+  /* suspenso breve antes de mostrar la pauta */
+  mix=true;$('tRul').disabled=$('bPrep').disabled=$('rNext').disabled=$('rBack').disabled=true;$('robado').className='mix';$('rN').textContent=`Pauta ${R.i} de ${n}`;$('rQ').textContent='\u00a0';mover();
+  const W2=['¿Derecha?','¿Izquierda?','¿Robo?','¿Cambio?'];let k=rnd(4);const iv=setInterval(()=>{$('rT').textContent=W2[k++%4];tone(1300,0,.03,.1,'square')},110);
+  setTimeout(()=>{clearInterval(iv);mix=false;$('tRul').disabled=$('bPrep').disabled=$('rNext').disabled=$('rBack').disabled=false;pinta(true);$('rNext').focus();
+    if(R.ps[R.i-1].m==='robo'){tone(392,0,.25,.16);tone(311,.16,.25,.16);tone(233,.32,.5,.16)}else{tone(880,0,.25,.14);tone(1175,.1,.4,.14)}},1000)}
+$('rNext').onclick=()=>paso(1);$('rBack').onclick=()=>paso(-1);
+/* flechas del teclado o control de presentaciones */
+addEventListener('keydown',e=>{if(tab!=='rob'||e.repeat||document.querySelector('dialog[open]'))return;if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();if(R.i<=R.ps.length)paso(1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();paso(-1)}});
 /* preparar */
-const rmsg=(t,er)=>$('rMsg').innerHTML=t?`<div class="msg${er?' er':''}">${esc(t)}</div>`:'';
-const canDrop=n=>R.phase==='prep'||(R.phase==='play'&&R.order.indexOf(n)>R.turn);
-function rlist(){$('rBox').innerHTML=R.players.map((p,i)=>`<div><span>${esc(p.n)} <small>${esc(p.a||'')}</small></span>${canDrop(p.n)?`<button class="mini" data-x="${i}" aria-label="Quitar a ${esc(p.n)}">Quitar</button>`:''}</div>`).join('')||'<div><span>Todavía no hay nadie. Elija el Excel o agregue los nombres uno por uno.</span></div>';
-  $('rDl').innerHTML=S.people.map(p=>`<option value="${esc(p.n)}">`).join('')}
-function openRob(){rmsg('');rlist();$('rMax').value=R.max;$('rFin').checked=R.fin;$('rMax').disabled=$('rFin').disabled=R.phase!=='prep';$('dRob').showModal()}
-async function setR(list){const seen=new Set(),out=[];for(const p of list){const k=norm(p.n);if(k.length<3||seen.has(k))continue;seen.add(k);out.push({n:title(p.n),a:p.a?title(p.a):''})}
-  if(!out.length)return rmsg('No encontramos nombres en ese archivo.',1);
-  if(R.phase!=='prep'&&!await ask('Cambiar la lista','Hay una partida en curso. Al cambiar la lista se borra y el juego empieza de cero.','Cambiar la lista'))return;
-  R=Object.assign(freshR(),{players:out,max:R.max,fin:R.fin});saveR();$('rMax').disabled=$('rFin').disabled=false;rlist();mesa();rmsg(`Listo: ${out.length} personas en Santa Robado.`)}
-$('rFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const all=await xlsx(await f.arrayBuffer(),true);
-    /* el Excel del Santa Secreto trae una hoja propia de Santa Robado: solo se usa esa */
-    let L=null;for(const rows of all){const h=rows.findIndex(r=>r.some(c=>norm(c||'')==='participa en santa robado'));if(h>=0){const c=rows[h].findIndex(x=>norm(x||'')==='participa en santa robado'),a=rows[h].findIndex(x=>norm(x||'')==='area');L=rows.slice(h+1).map(r=>({n:String(r[c]||''),a:a>=0?String(r[a]||''):''})).filter(p=>/\p{L}/u.test(p.n))}}
-    await setR(L||all.map(fromRows).sort((a,b)=>b.length-a.length)[0]||[])}catch(x){rmsg('No pudimos leer ese archivo. Guárdelo como .xlsx, o use «Pegar una lista».',1)}};
-$('rPaste').onclick=()=>{$('rPbox').hidden=!$('rPbox').hidden;if(!$('rPbox').hidden)$('rTxt').focus()};
-$('rPok').onclick=()=>setR(fromRows($('rTxt').value.split(/\r?\n/).map(l=>l.split('\t'))));
-$('rAddB').onclick=()=>{const n=title($('rAdd').value);if(n.length<3)return;if(R.players.some(p=>norm(p.n)===norm(n)))return rmsg(n+' ya está en el juego.',1);
-  if(R.phase==='final'||R.phase==='end')return rmsg('La partida ya terminó. Borre la partida para agregar personas.',1);
-  const k=S.people.find(p=>norm(p.n)===norm(n));R.players.push({n,a:k?k.a:''});if(R.phase==='play'){R.order.push(n);R.gifts.push({t:'',o:null,k:0});R.hist=[]}
-  $('rAdd').value='';saveR();rlist();mesa();rmsg(R.phase==='play'?`${n} juega de último y su regalo es el número ${R.gifts.length}.`:n+' ya está en el juego.')};
-$('rAdd').onkeydown=e=>{if(e.key==='Enter')$('rAddB').click()};
-$('rBox').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;const p=R.players[+b.dataset.x];if(!canDrop(p.n))return;R.players.splice(+b.dataset.x,1);if(R.phase==='play'){R.order.splice(R.order.indexOf(p.n),1);R.hist=[]}saveR();rlist();mesa();rmsg(p.n+' ya no juega.')};
-$('rMax').onchange=e=>{R.max=+e.target.value;saveR();mesa()};$('rFin').onchange=e=>{R.fin=e.target.checked;saveR();mesa()};
-$('rReset').onclick=async()=>{if(!await ask('Borrar la partida','Se borran los turnos y los regalos abiertos. La lista de personas se conserva.','Borrar la partida'))return;R=Object.assign(freshR(),{players:R.players,max:R.max,fin:R.fin});saveR();$('rMax').disabled=$('rFin').disabled=false;rlist();mesa();rmsg('Partida borrada. Santa Robado quedó listo para empezar.')};
+const rmsg=t=>$('rMsg').innerHTML=t?`<div class="msg">${esc(t)}</div>`:'';
+const VAL=p=>p.m+(p.m==='der'||p.m==='izq'?p.k||1:'');
+const OPC=[['der1','Derecha, 1 puesto'],['der2','Derecha, 2 puestos'],['der3','Derecha, 3 puestos'],['izq1','Izquierda, 1 puesto'],['izq2','Izquierda, 2 puestos'],['izq3','Izquierda, 3 puestos'],['robo','Robo'],['cambio','Cambio en parejas'],['canto','Pasar cantando']];
+function rrows(){$('rRows').innerHTML=R.ps.map((p,i)=>`<div class="pt"><b>${i+1}</b><input type="text" maxlength="40" value="${esc(p.t)}" data-t="${i}" aria-label="Título de la pauta ${i+1}"><select data-m="${i}" aria-label="Movimiento de la pauta ${i+1}">${OPC.map(([v,l])=>`<option value="${v}"${v===VAL(p)?' selected':''}>${l}</option>`).join('')}</select><button class="mini" data-x="${i}" aria-label="Quitar la pauta ${i+1}">Quitar</button><textarea maxlength="140" data-q="${i}" aria-label="Instrucción de la pauta ${i+1}">${esc(p.q)}</textarea></div>`).join('')}
+function openRob(){rmsg('');rrows();$('dRob').showModal()}
+const listo=t=>{saveR();rrows();pinta();rmsg(t)};
+$('rRows').onchange=e=>{const d=e.target.dataset,v=e.target.value.trim();if(d.t)R.ps[d.t].t=v||R.ps[d.t].t;if(d.q)R.ps[d.q].q=v;if(d.m){const m=v.match(/^([a-z]+)(\d?)$/);R.ps[d.m].m=m[1];R.ps[d.m].k=+m[2]||0}saveR();pinta()};
+$('rRows').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;const[p]=R.ps.splice(+b.dataset.x,1);if(R.i>+b.dataset.x+1)R.i--;listo(`Se quitó «${p.t}».`)};
+$('rAddP').onclick=()=>{R.ps.push({m:'der',k:1,t:'Pauta nueva',q:'Escriba aquí qué deben hacer.'});listo('');const f=$('rRows').lastElementChild.querySelector('input');f.focus();f.select()};
+$('rMix').onclick=()=>{for(let i=R.ps.length-1;i>0;i--){const j=rnd(i+1);[R.ps[i],R.ps[j]]=[R.ps[j],R.ps[i]]}R.i=0;listo('Orden mezclado. El juego empieza desde la primera pauta.')};
+$('rOrig').onclick=async()=>{if(!await ask('Volver a las 13 originales','Se pierden los cambios que haya hecho en las pautas.','Volver a las originales'))return;R=freshR();listo('Quedaron las 13 pautas originales.')};
 /* pestañas */
 function go(t,init){if(busy||mix)return;tab=t;const r=t==='rob';$('ruleta').hidden=r;$('robado').hidden=!r;$('tRul').setAttribute('aria-selected',!r);$('tRob').setAttribute('aria-selected',r);$('bWins').hidden=r;
-  if(!init)history.replaceState(null,'',r?'#santa-robado':location.pathname);r?mesa():draw();render()}
+  if(!init)history.replaceState(null,'',r?'#santa-robado':location.pathname);r?pinta():draw();render()}
 $('tRul').onclick=()=>go('rul');$('tRob').onclick=()=>go('rob');
 if(location.hash==='#santa-robado'&&!S.pending)go('rob',1);
 
