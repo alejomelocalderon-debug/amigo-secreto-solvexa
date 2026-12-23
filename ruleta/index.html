@@ -50,14 +50,15 @@ main{position:relative;flex:1;display:grid;grid-template-columns:var(--w) minmax
 .go{background:var(--yl);color:var(--nv,#221644);border-radius:999px;font-weight:800;font-size:26px;padding:12px 44px;box-shadow:0 6px 0 #c79f00}
 .go:hover{background:#ffe04d}.go:active{transform:translateY(4px);box-shadow:0 2px 0 #c79f00}
 .go:disabled{opacity:.5;cursor:default;transform:none}
-.list{padding:18px 0 0 40px;display:flex;flex-direction:column;min-height:0}
-.list ul{list-style:none;margin:0;padding:3px;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;overflow:auto;align-content:start}
-.list button{width:100%;display:flex;gap:10px;align-items:baseline;text-align:left;padding:3px 10px;border-radius:8px;font-size:clamp(14px,1.15vw,18px);font-weight:500;line-height:1.3}
+.list{padding:12px 0 0 40px;display:flex;flex-direction:column;min-height:0}
+.list ul{list-style:none;margin:0;padding:3px;display:grid;grid-template-columns:1fr 1fr;gap:0 14px;overflow:auto;align-content:start}
+.list button{width:100%;display:flex;gap:10px;align-items:baseline;text-align:left;padding:min(3px,.3vh) 10px;border-radius:8px;font-size:clamp(13px,min(1.15vw,2.1vh),18px);font-weight:500;line-height:1.25}
 .list button span:first-child{flex:1}
 .list button span:last-child{font-variant-numeric:tabular-nums;font-weight:700}
 .list button:hover{background:rgba(255,255,255,.13)}
 .list [aria-pressed=true]{background:var(--nv);box-shadow:inset 0 0 0 1.5px var(--yl)}
 .list .out{color:#b7a6e6;text-decoration:line-through}.list .out span:last-child{text-decoration:none}
+@media(max-height:700px) and (min-width:1100px){.list ul{grid-template-columns:repeat(3,1fr);gap:0 6px}}
 .candy{height:12px;background:repeating-linear-gradient(135deg,#fff 0 14px,var(--rd) 14px 28px,#fff 28px 42px,var(--gr) 42px 56px);position:relative}
 #win{position:fixed;inset:0;z-index:20;background:radial-gradient(80% 90% at 50% 45%,#6A4CC9 0%,var(--mo) 40%,var(--nv) 100%);display:grid;place-items:center;text-align:center;padding:4vh 5vw;overflow:auto}
 #win canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -204,9 +205,12 @@ const $=id=>document.getElementById(id), KEY='solvexa-ruleta-2026', TAU=Math.PI*
 document.querySelectorAll('[data-img]').forEach(e=>e.src=IMG[e.dataset.img]);
 document.querySelector('.pat').style.backgroundImage=`url("${IMG.l}")`;
 $('lights').innerHTML=Array.from({length:40},(_,i)=>{const a=i/40*TAU;return `<i style="transform:translate(${(Math.cos(a)*49.4/1.1*100).toFixed(1)}%,${(Math.sin(a)*49.4/1.1*100).toFixed(1)}%)"></i>`}).join('');
-const PRIZES=[['Cloro',2],['Limpiapisos',2],['Jabón',1],['Lozacrem',3],['Blancox',1],['Blancox Color',1],['Bolsa reutilizable',5],['Vaso',5],['Sombrilla',5],['Paquete de productos Refisal',1],['Bono Cafam Floresta de $100.000',3],['Bono Chevignon de $50.000',10],['Boleta de Cine Colombia',2],['Maleta',1],['Mercado completo Brinsa',1],['Medio día de descanso',2],['Día completo de descanso',1]];
-const fresh=()=>({people:[],prizes:PRIZES.map(([n,q],i)=>({id:i+1,n,q})),wins:[],pending:null,pick:null,dur:8,snd:true,sample:false});
-let S; const load=()=>{try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=fresh()}
+const PRIZES=[['Cloro',2],['Limpiapisos',2],['Jabón',1],['Lozacrem',3],['Blancox',1],['Blancox Color',1],['Bolsa reutilizable',5],['Vaso',5],['Sombrilla',5],['Paquete de productos Refisal',1],['Bono Cafam Floresta de $100.000',3],['Bono Chevignon de $50.000',10],['Bono Falabella de $100.000',1],['Bono Falabella de $150.000',1],['Boleta de Cine Colombia',2],['Maleta',1],['Mercado completo Brinsa',1],['Medio día de descanso',2],['Día completo de descanso',1]];
+const fresh=()=>({people:[],prizes:PRIZES.map(([n,q],i)=>({id:i+1,n,q})),wins:[],pending:null,pick:null,dur:8,snd:true,sample:false,fal:true});
+let S; const load=()=>{try{const g=JSON.parse(localStorage.getItem(KEY)||'null');S=Object.assign(fresh(),g);
+    /* listas guardadas antes de sumar los bonos Falabella */
+    if(g&&!g.fal){let k=S.prizes.findIndex(p=>/chevignon/i.test(p.n));if(k<0)k=S.prizes.length-1;
+      for(const v of ['100','150'])if(!S.prizes.some(p=>/falabella/i.test(p.n)&&p.n.includes(v)))S.prizes.splice(++k,0,{id:Math.max(0,...S.prizes.map(p=>p.id))+1,n:'Bono Falabella de $'+v+'.000',q:1})}}catch(e){S=fresh()}
   delete S.cur;for(const p of S.prizes)if(p.n==='Bono Cafam Floresta')p.n='Bono Cafam Floresta de $100.000';else if(/^[dl]o[sz]a ?cre[mn]$/i.test(p.n.trim()))p.n='Lozacrem'};
 let saveBad=false;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!saveBad){saveBad=true;alertMsg('Este navegador no permite guardar. Si se recarga la página se pierden los ganadores: ábrala en una ventana normal, no de incógnito.')}}};
@@ -246,14 +250,18 @@ function tone(f,t,d,v,type='triangle'){if(!S.snd||!AC)return;const o=AC.createOs
 let lastTick=0;const tick=now=>{if(now-lastTick<45)return;lastTick=now;tone(1500,0,.03,.12,'square')};
 const fanfare=()=>[[523,0],[659,.13],[784,.26],[1047,.39],[784,.6],[1047,.73],[1319,.86]].forEach(([f,t])=>{tone(f,t,.55,.16);tone(f*2,t,.4,.05,'sine')});
 /* ---------- giro ---------- */
-/* Los premios se reparten por grupos: Cajicá, Conductores y OPL (las demás sedes). Gira para el grupo que lleva
-   menos premios confirmados, sin repetir el último cuando van iguales; dentro del grupo, la persona sale al azar.
+/* Los premios se reparten por grupos, según su tamaño: de cada 5 premios confirmados, 2 para Cajicá, 2 para
+   Conductores y 1 para OPL (las demás sedes), intercalados. Dentro del grupo, la persona sale al azar.
    Si la lista no trae ubicaciones, todos quedan en un solo grupo. */
+const CUPO={cajica:2,conductores:2,opl:1};
 const grupo=a=>{a=norm(a||'');return !a||a.startsWith('cajica')?'cajica':a.startsWith('conductor')?'conductores':'opl'};
 function sortear(){
   const n={},ok=S.wins.filter(w=>w.ok);for(const p of W)n[grupo(p.a)]=0;for(const w of ok){const g=grupo(w.a);if(g in n)n[g]++}
-  const min=Math.min(...Object.values(n));let gs=Object.keys(n).filter(g=>n[g]===min);
-  const ult=ok.length?grupo(ok[ok.length-1].a):'';if(gs.length>1)gs=gs.filter(g=>g!==ult);
+  const ks=Object.keys(n),vuelta=Math.min(...ks.map(g=>Math.floor(n[g]/CUPO[g]))),q=g=>Math.max(0,CUPO[g]*(vuelta+1)-n[g]);
+  const ult=ok.length?grupo(ok[ok.length-1].a):'',con=ks.filter(q),faltan=con.reduce((t,g)=>t+q(g),0);
+  let gs=con.length>1?con.filter(g=>g!==ult):con;
+  if(faltan<=3&&gs.some(g=>q(g)===2))gs=gs.filter(g=>q(g)===2); // evita que un grupo quede dos veces seguidas al cerrar la vuelta
+  gs=gs.flatMap(g=>Array(q(g)).fill(g));
   const g=gs[rnd(gs.length)],c=W.map((_,i)=>i).filter(i=>grupo(W[i].a)===g);return c[rnd(c.length)]}
 /* cada unidad que queda tiene la misma probabilidad; tocar un premio de la lista lo fija para el siguiente giro */
 const units=()=>S.prizes.flatMap(p=>Array(rem(p)).fill(p));
